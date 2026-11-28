@@ -15,4 +15,8 @@ public interface IAgenceService {
     void deleteById(Long id);
 
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
+
+    List<Agence> findByVille(String ville);
+
+    List<Agence> findByNomEndingWith(String nom);
 }

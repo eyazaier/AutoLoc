@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.repositories.MaintenanceRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -39,5 +40,10 @@ public class MaintenanceServiceImp implements IMaintenanceService {
     @Transactional
     public void deleteById(Long id) {
         maintenanceRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Maintenance> findByDateFinBetween(LocalDate debut, LocalDate fin) {
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

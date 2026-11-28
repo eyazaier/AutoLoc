@@ -51,6 +51,16 @@ public class AgenceServiceImp implements IAgenceService {
     }
 
     @Override
+    public List<Agence> findByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> findByNomEndingWith(String nom) {
+        return agenceRepository.findByNomEndingWith(nom);
+    }
+
+    @Override
     @Transactional
     public Agence ajouterAgenceEtAffecterVehicules(Agence agence) {
         if (agence == null || agence.getVehicules() == null || agence.getVehicules().isEmpty()) {

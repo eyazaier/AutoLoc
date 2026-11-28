@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.services.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -47,6 +48,26 @@ public class ReservationController {
     })
     public ResponseEntity<List<Reservation>> getAllReservations() {
         return ResponseEntity.ok(reservationService.findAll());
+    }
+
+    @GetMapping("/date-debut-apres")
+    @Operation(summary = "Rechercher les réservations dont la date de début est postérieure à une date")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liste des réservations retournée"),
+            @ApiResponse(responseCode = "400", description = "Date invalide")
+    })
+    public ResponseEntity<List<Reservation>> getReservationsByDateDebutAfter(@RequestParam LocalDate date) {
+        return ResponseEntity.ok(reservationService.findByDateDebutAfter(date));
+    }
+
+    @GetMapping("/date-fin-avant")
+    @Operation(summary = "Rechercher les réservations dont la date de fin est antérieure à une date")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liste des réservations retournée"),
+            @ApiResponse(responseCode = "400", description = "Date invalide")
+    })
+    public ResponseEntity<List<Reservation>> getReservationsByDateFinBefore(@RequestParam LocalDate date) {
+        return ResponseEntity.ok(reservationService.findByDateFinBefore(date));
     }
 
     @GetMapping("/{id}")

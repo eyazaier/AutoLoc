@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.services.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -47,6 +48,20 @@ public class MaintenanceController {
     })
     public ResponseEntity<List<Maintenance>> getAllMaintenances() {
         return ResponseEntity.ok(maintenanceService.findAll());
+    }
+
+    @GetMapping("/date-fin-entre")
+    @Operation(summary = "Rechercher les maintenances dont la date de fin est comprise entre deux dates")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liste des maintenances retournée"),
+            @ApiResponse(responseCode = "400", description = "Dates invalides")
+    })
+    public ResponseEntity<List<Maintenance>> getMaintenancesByDateFinBetween(@RequestParam LocalDate debut,
+                                                                             @RequestParam LocalDate fin) {
+        if (debut.isAfter(fin)) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(maintenanceService.findByDateFinBetween(debut, fin));
     }
 
     @GetMapping("/{id}")

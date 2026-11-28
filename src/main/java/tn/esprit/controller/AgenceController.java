@@ -66,6 +66,32 @@ public class AgenceController {
         return ResponseEntity.ok(agenceService.findAll());
     }
 
+    @GetMapping("/ville")
+    @Operation(summary = "Rechercher les agences situées dans une ville")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liste des agences retournée"),
+            @ApiResponse(responseCode = "400", description = "Ville invalide")
+    })
+    public ResponseEntity<List<Agence>> getAgencesByVille(@RequestParam String ville) {
+        if (ville.isBlank()) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(agenceService.findByVille(ville));
+    }
+
+    @GetMapping("/nom-fin")
+    @Operation(summary = "Rechercher les agences dont le nom se termine par une chaîne")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liste des agences retournée"),
+            @ApiResponse(responseCode = "400", description = "Chaîne invalide")
+    })
+    public ResponseEntity<List<Agence>> getAgencesByNomEndingWith(@RequestParam String nom) {
+        if (nom.isBlank()) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(agenceService.findByNomEndingWith(nom));
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "Afficher une agence par ID")
     @ApiResponses(value = {
